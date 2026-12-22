@@ -78,6 +78,18 @@ class Extension extends AbstractExtension implements PrependExtensionInterface
 
     private function registerServices(ContainerBuilder $container): void
     {
+        // ---- API resources ----
+        // API Platform finds a class carrying #[ApiResource] only as an autoconfigured service: autoconfiguration tags
+        // it `api_platform.resource`. Registered here, so an application that installs this bundle gets the routes
+        // without a scan of its own.
+        foreach ([
+            \CoolMS\Taxonomy\Bundle\ApiPlatform\Resource\TaxonomyNodeResource::class,
+            \CoolMS\Taxonomy\Bundle\ApiPlatform\Resource\TaxonomyTreeResource::class,
+        ] as $resource) {
+            $container->register($resource)
+                ->setAutoconfigured(true);
+        }
+
         // ---- API surface, console and contributors ----
         // !! REGISTERED HERE BECAUSE THE SCAN NO LONGER SEES THEM. These classes
         // used to be picked up by the application's `App\:` prototype scan. They

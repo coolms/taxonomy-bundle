@@ -4,6 +4,18 @@ All notable changes to `coolms/taxonomy-bundle` are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Changed
+
+- API Platform 5.1 is accepted beside 4.1 and later. An application chooses with its own constraint; nothing in the
+  bundle changes for one that stays on 4.
+
+### Fixed
+
+- The bundle registers its two API resources itself. An application that installs it serves the taxonomy routes without a
+  scan of its own; until now API Platform did not find them there.
+
 ## 2.0.0-alpha2 - 2026-10-07
 
 ### Added

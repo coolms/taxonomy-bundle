@@ -8,8 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- API Platform 5.1 is accepted beside 4.1 and later. An application chooses with its own constraint; nothing in the
-  bundle changes for one that stays on 4.
+- API Platform 5.1 is accepted beside 4.1 and later. An application chooses with its own constraint.
 
 ### Fixed
 
